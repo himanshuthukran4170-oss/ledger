@@ -10,7 +10,10 @@ const authMiddelware=async(req,res,next)=>{
                 message:"no token provided"
             });
         }
-        const token =authHeader.replace("Bearer","");
+        const token =authHeader.replace("Bearer","").trim();
+        // console.log(authHeader);
+        // console.log(token);
+        console.log("JWT_SECRET:", process.env.JWT_SECRET);
         const decoded=jwt.verify(token,process.env.JWT_SECRET);
         req.user=decoded;
         next();
